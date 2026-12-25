@@ -6,6 +6,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 
 ## [Unreleased]
 
+## [1.0.8] - 2026-12-25
+
+### Security
+
+- Updated `github.com/klauspost/compress` from 1.18.7 to 1.20.5 in `app/` (#114). Versions before 1.20.2 can panic on a crafted zstd frame (GO-2026-6865), which the Parquet parser can meet in an input file. Ships in all release binaries.
+
+### Changed
+
+- Bumped `github.com/parquet-go/parquet-go` from 0.32.0 to 0.33.0 and `github.com/gin-contrib/cors` from 1.7.9 to 1.7.11 (#114), and `go.opentelemetry.io/otel` from 1.45.0 to 1.47.0 (#111).
+- Refreshed the frontend toolchain that builds the bundled Web UI (#115).
+- Docker images build with `golang:1.26.11-alpine` (#113). Release binaries still build with Go 1.26.10 from `app/go.mod`.
+
 ## [1.0.7] - 2026-11-12
 
 ### Changed
